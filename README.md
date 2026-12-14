@@ -20,15 +20,31 @@ Go to [Releases](../../releases) and pick one of these files from the newest ver
 
 You need Windows 10 or 11 (64-bit) and an administrator account. Everything else is included: the app bundles its own .NET runtime, which is why the file is about 70 MB.
 
-### "Windows protected your PC"
+### Why Windows warns you about Tweakora
 
-The files aren't code-signed yet, so Windows SmartScreen may block the first start. Click **More info**, then **Run anyway**. If you'd like to check the file first, compare its checksum with `SHA256SUMS.txt`:
+When you start the installer, Windows may show a blue screen saying "Windows protected your PC", or your browser may say the file "isn't commonly downloaded". This doesn't mean a virus was found. It means Windows doesn't know who made the file yet.
 
-```powershell
-Get-FileHash .\TweakoraSetup-x.y.z.exe
-```
+Windows decides how much to trust a download in two ways:
 
-You can also look the file up on [VirusTotal](https://www.virustotal.com).
+1. **A code-signing certificate.** Developers can buy a certificate that proves who they are, and use it to sign their files. Windows then shows the developer's name instead of "Unknown publisher". These certificates cost money every year, and getting one means going through an identity check, which is aimed at companies.
+2. **Reputation.** Microsoft SmartScreen keeps track of how many people download and run a file without problems. Files that lots of people use stop triggering the warning after a while.
+
+Tweakora is a free app made by one person in their spare time. It isn't signed because there's no budget for a yearly certificate, and it's new, so it hasn't built up a reputation yet. Every new version starts from zero again. Big apps don't get this warning because their makers pay for signing, not because they're safer.
+
+To start Tweakora anyway, click **More info**, then **Run anyway**. Windows asks for administrator rights next, because Tweakora changes system settings.
+
+If you'd like to check the file before you run it, you have a few options:
+
+- Compare its checksum with `SHA256SUMS.txt` from the same release. If they match, the file is exactly the one that was published here.
+
+  ```powershell
+  Get-FileHash .\TweakoraSetup-x.y.z.exe
+  ```
+
+- Upload it to [VirusTotal](https://www.virustotal.com), which scans it with about 70 antivirus engines. An unsigned app that changes Windows settings can get one or two "generic" or "suspicious" flags from smaller engines. That's a common false positive for tweaking tools. Several big-name engines flagging it would be a reason to stop.
+- Windows Defender scans the file anyway when you download and run it.
+
+Signing will be added if the project ever gets the means for it. Until then, the checksums are how you can tell that a file really came from this page.
 
 ## What Tweakora can do
 
@@ -153,6 +169,9 @@ Yes. No paid version, no features behind a paywall, no account.
 
 **Will it break my PC?**
 Every tweak can be undone, and the risky ones are labelled and hidden by default. It's still a young app, so keep the restore points on and start with Auto Optimize or the Safe tweaks.
+
+**Is the SmartScreen warning a sign that something's wrong?**
+No. It shows up for every app that isn't code-signed and isn't widely downloaded yet. See [Why Windows warns you about Tweakora](#why-windows-warns-you-about-tweakora).
 
 **Why does it need administrator rights?**
 Most Windows settings it changes, like services, power plans and system policies, can only be changed by an administrator.
