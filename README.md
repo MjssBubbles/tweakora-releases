@@ -182,5 +182,5 @@ It includes the .NET runtime, so you don't have to install anything else.
 **Where is the source code?**
 The source code isn't public yet. This repository only has the downloads.
 
-**I found a bug or have an idea.**
-Open an [issue](../../issues) here. Tweakora can make a support bundle (Settings → Create support bundle) that you can attach. It has the privacy filter applied.
+**I found a bug, a translation mistake or have an idea.**
+Open the **Feedback** page in Tweakora (under Help in the sidebar). It fills in your version and Windows build, and opens a ready-made email or GitHub report. You can also open an [issue](../../issues/new/choose) here directly, or email missbubblesstudio@gmail.com. Tweakora can make a support bundle (Settings → Create support bundle) that you can attach. It has the privacy filter applied.
