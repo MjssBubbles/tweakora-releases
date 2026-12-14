@@ -1,0 +1,43 @@
+name: Translation mistake
+description: A text in Tweakora is wrong, unclear or still in English in your language
+title: "[Translation] "
+labels: ["translation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! A screenshot helps a lot, so we can see where the text is.
+  - type: input
+    id: version
+    attributes:
+      label: Tweakora version
+      placeholder: "0.9.5"
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options: [Nederlands, Deutsch, Français, Español, Português, Italiano, Polski, Türkçe, Русский, 中文, 日本語, 한국어, English]
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where is it?
+      placeholder: "Settings page, the Updates card"
+  - type: textarea
+    id: wrong
+    attributes:
+      label: The text as it is now
+    validations:
+      required: true
+  - type: textarea
+    id: better
+    attributes:
+      label: What it should say
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot
+      description: Drag a screenshot here if you can.

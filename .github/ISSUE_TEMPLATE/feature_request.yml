@@ -1,0 +1,28 @@
+name: Feature request
+description: Suggest an idea or a new tweak
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like Tweakora to do?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would it help?
+      description: What problem does it solve for you?
+  - type: dropdown
+    id: reversible
+    attributes:
+      label: If it changes Windows, can it be undone?
+      options:
+        - Not applicable
+        - Yes, easily
+        - Not sure
+  - type: input
+    id: version
+    attributes:
+      label: Tweakora version (optional)
